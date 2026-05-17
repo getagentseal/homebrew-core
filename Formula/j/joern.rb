@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.530.tar.gz"
-  sha256 "8709cf520a22c233793604c6b47706072767a8743821e772094d52bc4538e458"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.540.tar.gz"
+  sha256 "6cc71fed2c11e66df3e2874c9341d208f3f87816942549377c15672b46522235"
   license "Apache-2.0"
 
   livecheck do
@@ -39,11 +39,11 @@ class Joern < Formula
     end
 
     # Remove incompatible pre-built binaries
-    os = OS.mac? ? "macos" : OS.kernel_name.downcase
-    astgen_suffix = Hardware::CPU.intel? ? [os] : ["#{os}-#{Hardware::CPU.arch}", "#{os}-arm"]
-    libexec.glob("frontends/{csharpsrc,gosrc,jssrc,rust}2cpg/bin/astgen/{dotnet,go,rust_}ast*").each do |f|
-      f.unlink unless f.basename.to_s.end_with?(*astgen_suffix)
-    end
+    # os = OS.mac? ? "macos" : OS.kernel_name.downcase
+    # astgen_suffix = Hardware::CPU.intel? ? [os] : ["#{os}-#{Hardware::CPU.arch}", "#{os}-arm"]
+    # libexec.glob("frontends/{csharpsrc,gosrc,jssrc,rust}2cpg/bin/astgen/{dotnet,go,rust_}ast*").each do |f|
+    #   f.unlink unless f.basename.to_s.end_with?(*astgen_suffix)
+    # end
 
     libexec.children.select { |f| f.file? && f.executable? }.each do |f|
       (bin/f.basename).write_env_script f, Language::Java.overridable_java_home_env
